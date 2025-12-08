@@ -1,0 +1,199 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f3f4f6;
+}
+
+/* COMMON */
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:0 20px;
+}
+
+/* CONTACT SECTION */
+.contact{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.contact .container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    background:hsl(0, 43%, 99%);
+    padding:50px;
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(14, 14, 18, 0.642);
+}
+
+/* LEFT */
+.contact-left h1{
+    font-size:36px;
+    margin-bottom:15px;
+    color:#0b9292
+}
+
+.contact-left p{
+    font-size:16px;
+    color:hsl(0, 0%, 6%);
+    font-weight: bold;
+}
+
+/* RIGHT */
+.contact-right form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    background-color: white;
+}
+
+.contact-right input,
+.contact-right textarea{
+    padding:12px 14px;
+    background-color: gainsboro;
+    border-radius:30px;
+    font-size:18px;
+    font-weight: bold;
+    outline:none;
+}
+
+.contact-right input:focus,
+.contact-right textarea:focus{
+    border-color:hsl(355, 48%, 95%);
+}
+.social-imgs{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;   /* img এর মাঝখানের gap */
+  margin: 0;
+}
+
+.social-imgs img{
+  width: 45px;
+  height:45 px;
+  background-color: rgb(255, 244, 244);
+  border: 2px solid gainsboro;
+  border-radius: 20px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.social-imgs img:hover{
+  transform: scale(1.2);
+}
+
+
+.login-box{
+    margin-top:20px;
+    padding:10px 0;
+    background:#8a2be2;
+    color:#fff;
+    text-align:center;
+    font-size:18px;
+    font-weight:600;
+    border-radius:30px;
+}
+
+.auth-line{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin-top:0px;
+  font-size:14px;
+  color:#6b7280;
+}
+.text{
+  font-size: 20px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.login-link{
+  font-weight:600;
+  color:#1f1f20;
+  position:relative;
+  cursor:pointer;
+  font-size: 20px;
+}
+
+/* Only Log in gets underline */
+.login-link::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:100%;
+  height:2px;
+  background:#111827;
+}
+
+/* hover effect */
+.login-link:hover{
+  color:#1a73e8;
+}
+.login-link:hover::after{
+  background:#1a73e8;
+}
+
+
+/* BUTTON */
+.butterfly-btn{
+  position: relative;
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: #fff;
+  z-index: 1;
+  background: linear-gradient(
+    130deg,
+    #d0096d,
+    #e0b412,
+    #40e0d0,
+    #8a2be2
+  );
+  background-size: 400%;
+  animation: butterfly 6s linear infinite;
+  overflow: hidden;
+}
+
+/* glowing shadow */
+.butterfly-btn::before{
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background: inherit;
+  filter: blur(20px);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+@keyframes butterfly{
+  0%{background-position: 0% 50%;}
+  50%{background-position: 100% 50%;}
+  100%{background-position: 0% 50%;}
+}
+
+
+/* RESPONSIVE */
+@media(max-width:800px){
+    .contact .container{
+        grid-template-columns:1fr;
+        padding:30px;
+    }
+
+    .contact-left{
+        text-align:center;
+    }
+}
